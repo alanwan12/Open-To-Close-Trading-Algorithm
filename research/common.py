@@ -1,8 +1,9 @@
 """Shared research utilities for the BSE Quant Track (multi-day research). Decision after close u, execution at open u+1."""
+import os
 import numpy as np, pandas as pd
 from statistics import NormalDist
 
-DATA = '/home/claude/fellows_data'
+DATA = os.environ.get('BSE_DATA', os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data'))   # folder with Asset_A..G.csv (not committed)
 A6 = [f"Asset_{c}" for c in "ABCDEF"]            # Asset_G duplicates Asset_B and is excluded
 
 

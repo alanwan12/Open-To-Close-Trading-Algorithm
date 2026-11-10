@@ -1,6 +1,6 @@
 # Research code (reproduces every table in iterations/ITERATIONS.md)
 
-Data: the seven `Asset_*.csv` files, expected at `/home/claude/fellows_data` (edit `DATA` in `common.py` and the path in
+Data: the seven `Asset_*.csv` files, expected in `data/` at the repo root or in the folder named by the `BSE_DATA` environment variable (the path in
 `legacy/mh*.py` if yours differs). Requires python 3, numpy, pandas. Run scripts from inside their own folder.
 
 * `common.py` : shared loader, features, sizing, execution simulator (5 bps/side on turnover, 20-day hold cap, 5% band), metrics, deflated Sharpe.

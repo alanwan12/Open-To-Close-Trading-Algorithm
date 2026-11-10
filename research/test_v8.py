@@ -1,9 +1,9 @@
 """Checks for strategy.py v8 (adds cooldown parameter and holdings()): default behaviour identical to v7; gap enforced; research/submission agree."""
-import sys, warnings, importlib.util; warnings.filterwarnings("ignore"); sys.path.insert(0, "/home/claude")
+import sys, warnings, importlib.util; warnings.filterwarnings("ignore"); import os; ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ROOT)
 import numpy as np, pandas as pd, strategy as s
 from common import Data, tgt_matrix, execute
-spec = importlib.util.spec_from_file_location("v7", "/home/claude/iterations/v7_multiday_trend_risk_10pct.py"); v7 = importlib.util.module_from_spec(spec); spec.loader.exec_module(v7)
-O, C = s.load_dev("/home/claude/fellows_data")
+spec = importlib.util.spec_from_file_location("v7", ROOT + "/iterations/v7_multiday_trend_risk_10pct.py"); v7 = importlib.util.module_from_spec(spec); spec.loader.exec_module(v7)
+O, C = s.load_dev(os.environ.get("BSE_DATA", ROOT + "/data"))
 d8, W8 = s.simulate(O, C, 300); d7, W7 = v7.simulate(O, C, 300)
 print("1) default cooldown=1: weights identical to v7 snapshot, max |diff| =", float(np.abs(W8 - W7).max()), "| net diff", float(np.abs(d8.net.values - d7.net.values).max()))
 def runs(col):
