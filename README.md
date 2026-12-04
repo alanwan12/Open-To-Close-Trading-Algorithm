@@ -15,6 +15,8 @@ All results are development-sample (2016-10-28 to 2023-10-06), after 5 bps per s
 | `docs/WRITEUP.md` | Strategy write-up and development results. |
 | `iterations/` | Every saved version (v1, v4 to v8) and `ITERATIONS.md`, the full log. v2 and v3 were in-place edits. |
 | `results/` | The organizer's unseen performance report (PDF), the interactive animation (HTML) and `UNSEEN_RESULTS.md` summarising this strategy's result. |
+| `tests/` | 12 unit tests on synthetic prices (no data needed): output format, long-only, gross cap, Asset_G unused, hold cap and re-entry gap, input formats, reset, warm-start. Run `python -m pytest -q`. |
+| `evaluate_close_to_close.py` | Replays the strategy with close-to-close fills, which approximates how the organizer's evaluator scored it (daily-return correlation 0.97 with his P&L on the development period; Sharpe close but not identical). |
 | `research/` | Scripts for each test round; see its README. `research/legacy/` keeps earlier scratch scripts with their original absolute paths (`/home/claude/...`), which need editing to run elsewhere. |
 
 The competition data is not committed. Put `Asset_A.csv` to `Asset_G.csv` in `data/` or set `BSE_DATA` to their folder. Asset_G is an exact duplicate of Asset_B and is never traded.
