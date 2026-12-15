@@ -19,7 +19,7 @@ All results are development-sample (2016-10-28 to 2023-10-06), after 5 bps per s
 | `evaluate_close_to_close.py` | Replays the strategy with close-to-close fills, which approximates how the organizer's evaluator scored it (daily-return correlation 0.97 with his P&L on the development period; Sharpe close but not identical). |
 | `research/` | Scripts for each test round; see its README. `research/legacy/` keeps earlier scratch scripts with their original absolute paths (`/home/claude/...`), which need editing to run elsewhere. |
 
-The competition data is not committed. Put `Asset_A.csv` to `Asset_G.csv` in `data/` or set `BSE_DATA` to their folder. Asset_G is an exact duplicate of Asset_B and is never traded.
+The competition data is not committed. Put `Asset_A.csv` to `Asset_G.csv` in `data/` or set `BSE_DATA` to their folder. Asset_G is an exact duplicate of Asset_B and is never traded. It is simply a mistake made by the track leader.
 
 ```
 pip install numpy pandas matplotlib jupyter
